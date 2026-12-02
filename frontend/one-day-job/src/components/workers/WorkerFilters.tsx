@@ -1,0 +1,2 @@
+// Worker component placeholder.
+export {};

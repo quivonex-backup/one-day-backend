@@ -1,0 +1,375 @@
+@import "tailwindcss";
+
+/* ==========================================
+   ONE DAY JOB - BRAND DESIGN SYSTEM
+========================================== */
+
+@theme {
+  /* Primary brand colors */
+  --color-brand-primary: #176b9c;
+  --color-brand-dark: #103454;
+  --color-brand-hover: #12577f;
+  --color-brand-light: #eaf4fa;
+  --color-brand-orange: #ff812d;
+  --color-brand-orange-hover: #ed6c19;
+
+  /* Worker theme */
+  --color-worker-primary: #176b9c;
+  --color-worker-dark: #103454;
+  --color-worker-hover: #12577f;
+  --color-worker-light: #eaf4fa;
+
+  /* Employer theme */
+  --color-employer-primary: #ff812d;
+  --color-employer-hover: #ed6c19;
+  --color-employer-dark: #a83e08;
+  --color-employer-light: #fff4eb;
+  --color-employer-accent: #ff812d;
+  --color-employer-border: #ffd4b5;
+
+  /* Consistent Tailwind orange palette */
+  --color-orange-50: #fff4eb;
+  --color-orange-100: #ffe7d4;
+  --color-orange-200: #ffd4b5;
+  --color-orange-300: #ffb780;
+  --color-orange-400: #ff9b55;
+  --color-orange-500: #ff812d;
+  --color-orange-600: #ff812d;
+  --color-orange-700: #ed6c19;
+  --color-orange-800: #a83e08;
+  --color-orange-900: #7c2d12;
+
+  /* Background colors */
+  --color-surface-page: #f8fafc;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #f1f5f9;
+
+  /* Text colors */
+  --color-content-primary: #0f172a;
+  --color-content-secondary: #475569;
+  --color-content-muted: #64748b;
+
+  /* Border colors */
+  --color-line-default: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+
+  /* Success status */
+  --color-status-success: #15803d;
+  --color-status-success-light: #dcfce7;
+
+  /* Warning status */
+  --color-status-warning: #b45309;
+  --color-status-warning-light: #fef3c7;
+
+  /* Danger status */
+  --color-status-danger: #dc2626;
+  --color-status-danger-light: #fef2f2;
+
+  /* Information status */
+  --color-status-info: #176b9c;
+  --color-status-info-light: #eaf4fa;
+
+  /* Neutral status */
+  --color-status-neutral: #475569;
+  --color-status-neutral-light: #f1f5f9;
+
+  /* Shortlisted status */
+  --color-status-shortlisted: #7e22ce;
+  --color-status-shortlisted-light: #f3e8ff;
+
+  /* Typography */
+  --font-sans: Inter, system-ui, Arial, sans-serif;
+
+  --text-page-title: 1.125rem;
+  --text-page-title--line-height: 1.5rem;
+
+  --text-section-title: 1rem;
+  --text-section-title--line-height: 1.375rem;
+
+  --text-card-title: 0.875rem;
+  --text-card-title--line-height: 1.25rem;
+
+  --text-body: 0.8125rem;
+  --text-body--line-height: 1.25rem;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.125rem;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+
+  --text-stat: 1.25rem;
+  --text-stat--line-height: 1.5rem;
+
+  /* Border radius */
+  --radius-ui-card: 0.75rem;
+  --radius-ui-button: 0.5rem;
+  --radius-ui-input: 0.5rem;
+
+  /* Shadows */
+  --shadow-ui-card: 0 2px 8px rgb(16 52 84 / 0.05);
+  --shadow-ui-hover: 0 4px 14px rgb(16 52 84 / 0.10);
+}
+
+/* ==========================================
+   GLOBAL STYLING
+========================================== */
+
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  font-weight: 400;
+  line-height: 1.5;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  top: 0 !important;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+a {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #eaf4fa;
+  color: #103454;
+}
+
+/* ==========================================
+   ACCESSIBLE FOCUS STATES
+========================================== */
+
+@layer base {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================
+   REUSABLE UI COMPONENTS
+========================================== */
+
+@layer components {
+  /* Page heading */
+  .ui-page-title {
+    @apply text-base font-semibold text-brand-dark sm:text-page-title;
+  }
+
+  /* Section heading */
+  .ui-section-title {
+    @apply text-card-title font-semibold text-brand-dark sm:text-section-title;
+  }
+
+  /* Card heading */
+  .ui-card-title {
+    @apply text-card-title font-semibold text-brand-dark;
+  }
+
+  /* Supporting text */
+  .ui-description {
+    @apply text-body font-normal text-content-secondary;
+  }
+
+  /* Form label */
+  .ui-label {
+    @apply mb-1.5 block text-label font-semibold text-content-secondary;
+  }
+
+  /* Standard card */
+  .ui-card {
+    @apply min-w-0 rounded-ui-card border border-line-default
+      bg-surface-card p-3 shadow-ui-card sm:p-4;
+  }
+
+  /* Standard form field */
+  .ui-input {
+    @apply min-h-10 w-full min-w-0 rounded-ui-input
+      border border-line-default bg-white px-3 py-2
+      text-body text-content-primary transition-colors
+      placeholder:text-content-muted
+      focus:border-brand-primary focus:ring-2
+      focus:ring-brand-light
+      disabled:bg-surface-muted disabled:opacity-70;
+  }
+
+  /* Shared button structure */
+  .ui-button {
+    @apply inline-flex min-h-10 items-center justify-center
+      gap-2 rounded-ui-button px-4 py-2 text-body
+      font-semibold transition-colors disabled:opacity-60;
+  }
+
+  /* Main brand button */
+  .ui-button-primary {
+    @apply bg-brand-primary text-white hover:bg-brand-hover;
+  }
+
+  /* Employer action button */
+  .ui-button-employer {
+    @apply bg-employer-primary text-content-primary
+      hover:bg-employer-hover
+      focus-visible:outline-employer-dark;
+  }
+
+  /* Secondary button */
+  .ui-button-secondary {
+    @apply border border-line-default bg-white
+      text-brand-primary hover:bg-brand-light;
+  }
+
+  /* Success action button */
+  .ui-button-success {
+    @apply bg-status-success text-white hover:bg-green-800;
+  }
+
+  /* Danger action button */
+  .ui-button-danger {
+    @apply bg-status-danger text-white hover:bg-red-700;
+  }
+
+  /* Neutral action button */
+  .ui-button-neutral {
+    @apply border border-line-default bg-surface-muted
+      text-content-secondary hover:bg-slate-200;
+  }
+
+  /* Common status label */
+  .ui-status {
+    @apply inline-flex items-center gap-1 rounded-full
+      border border-transparent px-2.5 py-1
+      text-caption font-semibold;
+  }
+
+  /* Application status colors */
+  .ui-status-applied {
+    @apply bg-status-info-light text-status-info;
+  }
+
+  .ui-status-shortlisted {
+    @apply bg-status-shortlisted-light text-status-shortlisted;
+  }
+
+  .ui-status-hired {
+    @apply bg-status-success-light text-status-success;
+  }
+
+  .ui-status-completed {
+    @apply bg-status-success-light text-status-success;
+  }
+
+  .ui-status-pending {
+    @apply bg-status-warning-light text-status-warning;
+  }
+
+  .ui-status-rejected {
+    @apply bg-status-danger-light text-status-danger;
+  }
+
+  .ui-status-no-show {
+    @apply bg-status-danger-light text-status-danger;
+  }
+
+  .ui-status-cancelled {
+    @apply bg-status-neutral-light text-status-neutral;
+  }
+
+  /* Dashboard statistics */
+  .ui-stat-value {
+    @apply text-stat font-semibold tabular-nums text-brand-dark;
+  }
+
+  .ui-stat-label {
+    @apply text-label font-medium text-content-secondary;
+  }
+
+  /* Worker dashboard header */
+  .ui-worker-header {
+    @apply rounded-ui-card bg-linear-to-r
+      from-brand-dark to-brand-primary
+      px-4 py-3 text-white shadow-ui-card;
+  }
+
+  /* Employer dashboard header */
+  .ui-employer-header {
+    @apply rounded-ui-card bg-employer-primary
+      px-4 py-3 text-content-primary shadow-ui-card;
+  }
+}
+
+/* ==========================================
+   GOOGLE TRANSLATE
+========================================== */
+
+.goog-te-banner-frame,
+.skiptranslate iframe {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================
+   NUMBER INPUT STYLING
+========================================== */
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

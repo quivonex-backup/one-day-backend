@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Website Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <!-- Default SEO metadata -->
+    <title>One Day Job | Daily Work Jobs &amp; Local Workers in Maharashtra</title>
+
+    <meta
+      name="description"
+      content="Find daily wage and local jobs near you or hire skilled workers in Pune, Satara and across Maharashtra. Apply for jobs and track your work on One Day Job."
+    />
+
+    <meta name="author" content="One Day Job" />
+    <meta name="application-name" content="One Day Job" />
+    <meta name="theme-color" content="#FFFFFF" />
+
+    <!-- Open Graph metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="One Day Job" />
+    <meta
+      property="og:title"
+      content="One Day Job | Daily Work Jobs & Local Workers in Maharashtra"
+    />
+    <meta
+      property="og:description"
+      content="Find daily wage jobs or hire skilled local workers in Pune, Satara and across Maharashtra."
+    />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter metadata -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="One Day Job | Daily Work Jobs & Local Workers in Maharashtra"
+    />
+    <meta
+      name="twitter:description"
+      content="Discover daily wage jobs and hire skilled local workers across Maharashtra."
+    />
+
+    <!-- Hide Google Translate's top banner and highlight effects -->
+    <style>
+      .goog-te-banner-frame,
+      .skiptranslate iframe {
+        display: none !important;
+      }
+
+      body {
+        top: 0 !important;
+      }
+
+      .goog-text-highlight {
+        background: none !important;
+        box-shadow: none !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <!-- Google Translate controlled by the custom language dropdown -->
+    <div id="google_translate_element" style="display: none"></div>
+
+    <script>
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            includedLanguages: "en,hi,mr",
+            autoDisplay: false,
+          },
+          "google_translate_element"
+        );
+      }
+    </script>
+
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
